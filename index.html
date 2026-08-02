@@ -11,49 +11,58 @@ body{
     font-family:Arial,sans-serif;
     background:#f5f5f5;
 }
+
 header{
-    background:#c59d00;
-    color:#fff;
+    background:#d4af37;
+    color:white;
     text-align:center;
-    padding:40px 20px;
+    padding:30px;
 }
-h1{
-    margin:0;
-}
+
 .container{
     width:90%;
-    max-width:700px;
+    max-width:500px;
     margin:30px auto;
-    background:#fff;
-    padding:25px;
+    background:white;
+    padding:20px;
     border-radius:15px;
-    box-shadow:0 0 10px rgba(0,0,0,.15);
+    box-shadow:0 0 15px rgba(0,0,0,.2);
 }
+
 button{
-    background:#c59d00;
-    color:#fff;
+    width:100%;
+    background:#d4af37;
+    color:white;
     border:none;
-    padding:15px 25px;
-    border-radius:8px;
+    padding:15px;
     font-size:18px;
+    border-radius:10px;
     cursor:pointer;
 }
+
 form{
     display:none;
     margin-top:20px;
 }
+
 input,select{
     width:100%;
     padding:12px;
     margin:10px 0;
-    border:1px solid #ccc;
     border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
 }
-.send{
-    width:100%;
+
+#success{
+    display:none;
+    text-align:center;
+    color:green;
+    font-size:22px;
+    margin-top:20px;
+    font-weight:bold;
 }
 </style>
-
 </head>
 
 <body>
@@ -65,13 +74,11 @@ input,select{
 
 <div class="container">
 
-<center>
 <button onclick="document.getElementById('form').style.display='block'">
 ĐĂNG KÝ NHẬN VIỆC
 </button>
-</center>
 
-<form id="form">
+<form id="form" onsubmit="return guiThongTin()">
 
 <label>Họ và Tên</label>
 <input type="text" required>
@@ -83,20 +90,38 @@ input,select{
 <input type="tel" required>
 
 <label>Số lượng kẹp</label>
-<select>
-<option>100 chiếc</option>
-<option>200 chiếc</option>
-<option>500 chiếc</option>
+
+<select required>
+<option value="">-- Chọn số lượng --</option>
 <option>1000 chiếc</option>
+<option>1500 chiếc</option>
+<option>2000 chiếc</option>
+<option>2500 chiếc</option>
+<option>3000 chiếc</option>
+<option>3500 chiếc</option>
+<option>4000 chiếc</option>
+<option>4500 chiếc</option>
+<option>5000 chiếc</option>
 </select>
 
-<button class="send" type="submit">
-GỬI ĐĂNG KÝ
-</button>
+<button type="submit">GỬI ĐĂNG KÝ</button>
 
 </form>
 
+<div id="success">
+🎉 Bạn đã đặt hàng thành công!<br><br>
+Chúng tôi sẽ liên hệ với bạn sớm nhất.
 </div>
+
+</div>
+
+<script>
+function guiThongTin(){
+document.getElementById("form").style.display="none";
+document.getElementById("success").style.display="block";
+return false;
+}
+</script>
 
 </body>
 </html>
