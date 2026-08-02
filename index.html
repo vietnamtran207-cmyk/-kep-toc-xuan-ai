@@ -9,35 +9,33 @@
 body{
     margin:0;
     font-family:Arial,sans-serif;
-    background:#f5f5f5;
+    background:#f2f2f2;
 }
 
 header{
     background:#d4af37;
     color:white;
     text-align:center;
-    padding:30px;
+    padding:25px;
 }
 
 .container{
-    width:90%;
     max-width:500px;
-    margin:30px auto;
+    margin:25px auto;
     background:white;
     padding:20px;
-    border-radius:15px;
-    box-shadow:0 0 15px rgba(0,0,0,.2);
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
 }
 
 button{
     width:100%;
+    padding:15px;
+    font-size:18px;
     background:#d4af37;
     color:white;
     border:none;
-    padding:15px;
-    font-size:18px;
-    border-radius:10px;
-    cursor:pointer;
+    border-radius:8px;
 }
 
 form{
@@ -49,20 +47,21 @@ input,select{
     width:100%;
     padding:12px;
     margin:10px 0;
-    border-radius:8px;
     border:1px solid #ccc;
-    font-size:16px;
+    border-radius:8px;
+    box-sizing:border-box;
 }
 
-#success{
+#thongbao{
     display:none;
     text-align:center;
     color:green;
     font-size:22px;
-    margin-top:20px;
     font-weight:bold;
+    margin-top:20px;
 }
 </style>
+
 </head>
 
 <body>
@@ -74,11 +73,11 @@ input,select{
 
 <div class="container">
 
-<button onclick="document.getElementById('form').style.display='block'">
+<button onclick="hienForm()">
 ĐĂNG KÝ NHẬN VIỆC
 </button>
 
-<form id="form" onsubmit="return guiThongTin()">
+<form id="form">
 
 <label>Họ và Tên</label>
 <input type="text" required>
@@ -92,7 +91,6 @@ input,select{
 <label>Số lượng kẹp</label>
 
 <select required>
-<option value="">-- Chọn số lượng --</option>
 <option>1000 chiếc</option>
 <option>1500 chiếc</option>
 <option>2000 chiếc</option>
@@ -104,24 +102,30 @@ input,select{
 <option>5000 chiếc</option>
 </select>
 
-<button type="submit">GỬI ĐĂNG KÝ</button>
+<button type="button" onclick="guiDangKy()">
+GỬI ĐĂNG KÝ
+</button>
 
 </form>
 
-<div id="success">
-🎉 Bạn đã đặt hàng thành công!<br><br>
-Chúng tôi sẽ liên hệ với bạn sớm nhất.
+<div id="thongbao">
+🎉 Bạn đã đặt hàng thành công!<br>
+Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.
 </div>
 
 </div>
 
 <script>
-function guiThongTin(){
-document.getElementById("form").style.display="none";
-document.getElementById("success").style.display="block";
-return false;
+function hienForm(){
+    document.getElementById("form").style.display="block";
+}
+
+function guiDangKy(){
+    document.getElementById("form").style.display="none";
+    document.getElementById("thongbao").style.display="block";
 }
 </script>
 
 </body>
 </html>
+  
